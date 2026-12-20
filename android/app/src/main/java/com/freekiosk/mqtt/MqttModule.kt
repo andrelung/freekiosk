@@ -120,6 +120,7 @@ class MqttModule(private val reactContext: ReactApplicationContext) :
     // ==================== JS status variables (same as HttpServerModule) ====================
 
     private var jsCurrentUrl: String = ""
+    private var jsActiveUrl: String = ""
     private var jsCanGoBack: Boolean = false
     private var jsLoading: Boolean = false
     private var jsBrightness: Int = 50
@@ -455,6 +456,7 @@ class MqttModule(private val reactContext: ReactApplicationContext) :
         try {
             val status = JSONObject(statusJson)
             if (status.has("currentUrl")) jsCurrentUrl = status.getString("currentUrl")
+            if (status.has("activeUrl")) jsActiveUrl = status.getString("activeUrl")
             if (status.has("canGoBack")) jsCanGoBack = status.getBoolean("canGoBack")
             if (status.has("loading")) jsLoading = status.getBoolean("loading")
             if (status.has("brightness")) jsBrightness = status.getInt("brightness")
@@ -659,6 +661,7 @@ class MqttModule(private val reactContext: ReactApplicationContext) :
         // WebView
         val webviewStatus = JSONObject().apply {
             put("currentUrl", jsCurrentUrl)
+            put("activeUrl", jsActiveUrl.ifEmpty { jsCurrentUrl })
             put("canGoBack", jsCanGoBack)
             put("loading", jsLoading)
             put("motionDetected", jsMotionDetected)

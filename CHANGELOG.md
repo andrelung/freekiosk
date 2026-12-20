@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 🔗 **Active URL, over MQTT and REST.** `webview.activeUrl` in the status, and a Home Assistant sensor **Active URL** (`active_url`), give the page on screen, also after client-side navigations such as Home Assistant switching dashboards, and are published as soon as it changes. **Current URL** keeps its meaning, the configured URL, so automations that use it do not change.
+
 ***
 
 ## [2.2.1-beta.1] - 2026-12-16

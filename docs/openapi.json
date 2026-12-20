@@ -3757,6 +3757,10 @@
               "currentUrl": {
                 "type": "string"
               },
+              "activeUrl": {
+                "type": "string",
+                "description": "The page on screen, following client-side navigations (for example Home Assistant switching dashboards); currentUrl is the configured URL"
+              },
               "canGoBack": {
                 "type": "boolean"
               },
