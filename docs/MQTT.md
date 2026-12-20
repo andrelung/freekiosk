@@ -247,6 +247,11 @@ switches read their value from the [state](#state) topic `.../state` through the
 template shown; numbers, switches, buttons and texts send commands to their own `.../set/...`
 topic.
 
+The sensors that describe the tablet rather than what it shows (WiFi SSID, WiFi Signal, IP
+Address, App Version, Memory Used, Storage Free, Manufacturer, Model, Android Version,
+Processor, Uptime, Kiosk Mode and Device Owner) are published with `entity_category:
+diagnostic`: Home Assistant lists them under **Diagnostic** on the device page *(next release)*.
+
 #### Sensors (17)
 
 
