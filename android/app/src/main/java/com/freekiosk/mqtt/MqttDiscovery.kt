@@ -94,7 +94,7 @@ class MqttDiscovery(
     private val DIAGNOSTIC_OBJECT_IDS = setOf(
         "wifi_ssid", "wifi_signal", "ip_address", "app_version", "memory_used", "storage_free",
         "device_manufacturer", "device_model", "android_version", "processor", "uptime",
-        "kiosk_mode", "device_owner"
+        "display_mode", "kiosk_mode", "device_owner"
     )
 
     fun getDiscoveryConfigs(localIp: String): List<Pair<String, JSONObject>> {
