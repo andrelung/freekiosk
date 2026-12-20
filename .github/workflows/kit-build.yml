@@ -40,13 +40,15 @@ jobs:
       - name: JS tests (OpenAPI spec and friends)
         run: npx jest --ci
 
-      - name: Kotlin unit tests
+      - name: Kotlin unit tests and release APK (debug keystore)
         working-directory: android
-        run: ./gradlew --no-daemon :app:testReleaseUnitTest --tests 'com.freekiosk.InputActivityTrackerTest'
-
-      - name: Build release APK (debug keystore)
-        working-directory: android
-        run: ./gradlew --no-daemon :app:assembleRelease
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g"
+        run: >-
+          ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g"
+          -PreactNativeArchitectures=arm64-v8a
+          :app:testReleaseUnitTest --tests 'com.freekiosk.InputActivityTrackerTest'
+          :app:assembleRelease
 
       - name: Collect APK
         id: apk
