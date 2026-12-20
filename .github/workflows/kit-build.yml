@@ -42,13 +42,11 @@ jobs:
 
       - name: Kotlin unit tests and release APK (debug keystore)
         working-directory: android
-        env:
-          GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g"
-        run: >-
-          ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g"
-          -PreactNativeArchitectures=arm64-v8a
-          :app:testReleaseUnitTest --tests 'com.freekiosk.InputActivityTrackerTest'
-          :app:assembleRelease
+        run: |
+          cp gradle.properties.template gradle.properties
+          ./gradlew --no-daemon -PreactNativeArchitectures=arm64-v8a \
+            :app:testReleaseUnitTest --tests 'com.freekiosk.InputActivityTrackerTest' \
+            :app:assembleRelease
 
       - name: Collect APK
         id: apk
