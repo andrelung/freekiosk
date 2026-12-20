@@ -40,6 +40,10 @@ jobs:
       - name: JS tests (OpenAPI spec and friends)
         run: npx jest --ci
 
+      - name: TypeScript check
+        continue-on-error: true
+        run: npx tsc --noEmit
+
       - name: Kotlin unit tests and release APK (debug keystore)
         working-directory: android
         run: |

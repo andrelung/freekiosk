@@ -242,6 +242,17 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
   const [inactivityReturnScrollTop, setInactivityReturnScrollTop] = useState<boolean>(true);
   const inactivityReturnTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const currentWebViewUrlRef = useRef<string>(''); // Track current WebView URL for return logic
+  // "Active URL": the page on screen, reported over REST/MQTT when it changes (also for
+  // client-side navigations such as Home Assistant switching dashboards). currentUrl stays
+  // the configured URL.
+  const reportedActiveUrlRef = useRef<string>('');
+  const reportActiveUrl = useCallback((navUrl: string) => {
+    currentWebViewUrlRef.current = navUrl;
+    if (navUrl && navUrl !== reportedActiveUrlRef.current) {
+      reportedActiveUrlRef.current = navUrl;
+      ApiService.updateStatus({ activeUrl: navUrl });
+    }
+  }, []);
   // Read by the cloud config-sync listener, which is registered once and would otherwise
   // close over the mode as it was at mount.
   const displayModeRef = useRef(displayMode);
@@ -3631,8 +3642,8 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
     disableUserZoom, customUserAgent, basicAuthCredential, handleWebViewRenderProcessGone, pauseWebMediaWhenHidden]);
 
   // Latest callbacks for the kept tiles' handlers, which are created once per tile.
-  const keptTileCallbacksRef = useRef({ onUserInteraction, markUserInteraction });
-  keptTileCallbacksRef.current = { onUserInteraction, markUserInteraction };
+  const keptTileCallbacksRef = useRef({ onUserInteraction, markUserInteraction, reportActiveUrl });
+  keptTileCallbacksRef.current = { onUserInteraction, markUserInteraction, reportActiveUrl };
 
   // One stable set of handlers per kept tile; only the tile on screen acts on its page.
   const getKeptTileHandlers = (id: string): KeptTileHandlers => {
@@ -3655,7 +3666,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
       },
       onPageNavigated: (navUrl) => {
         if (shownTileIdRef.current !== id) return;
-        currentWebViewUrlRef.current = navUrl;
+        keptTileCallbacksRef.current.reportActiveUrl(navUrl);
         // A tile on screen always resets the inactivity timer on navigation, as before.
         keptTileCallbacksRef.current.markUserInteraction();
       },
@@ -3683,7 +3694,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
         setNavState(state);
       }}
       onPageNavigated={(navUrl: string) => {
-        currentWebViewUrlRef.current = navUrl;
+        reportActiveUrl(navUrl);
         // In dashboard mode (viewing a tile), always reset the inactivity timer on
         // any page navigation so self-refreshing pages don't trigger an unexpected
         // return to the grid. For non-dashboard mode, respect the user setting.

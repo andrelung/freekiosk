@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - 👆 **Last Input, over MQTT and REST.** `device.lastInput` in the status, and a Home Assistant timestamp sensor **Last Input** (`last_input`), give the time somebody last touched the screen or pressed a key in FreeKiosk (ISO 8601, UTC; the time FreeKiosk started until the first input). A page scrolling or navigating by itself does not change it. The first input after 5 idle seconds publishes the status at once, and a second publish follows 3 seconds after the last input of a burst, so Home Assistant has the real last input without waiting for the periodic publish. An automation can use it in a time trigger with an offset, for example to dim the screen or go back to a start page without reloading it 5 minutes after the last touch.
+- 🔗 **Active URL, over MQTT and REST.** `webview.activeUrl` in the status, and a Home Assistant sensor **Active URL** (`active_url`), give the page on screen, also after client-side navigations such as Home Assistant switching dashboards, and are published as soon as it changes. **Current URL** keeps its meaning, the configured URL, so automations that use it do not change.
 
 ### Changed
 

@@ -186,6 +186,7 @@ A JSON object published periodically (default: every 30 seconds) containing all 
   },
   "webview": {
     "currentUrl": "http://192.168.1.244",
+    "activeUrl": "http://192.168.1.244/lovelace/1",
     "motionDetected": false
   },
   "displayMode": "webview",
@@ -253,7 +254,7 @@ Address, App Version, Memory Used, Storage Free, Manufacturer, Model, Android Ve
 Processor, Uptime, Kiosk Mode and Device Owner) are published with `entity_category:
 diagnostic`: Home Assistant lists them under **Diagnostic** on the device page *(next release)*.
 
-#### Sensors (18)
+#### Sensors (19)
 
 
 
@@ -268,7 +269,8 @@ diagnostic`: Home Assistant lists them under **Diagnostic** on the device page *
 | **App Version** | `app_version` | `device.version` | - | - |
 | **Memory Used** | `memory_used` | `memory.usedPercent` | - | % |
 | **Storage Free** | `storage_free` | `storage.availableMB` | - | MB |
-| **Current URL** | `current_url` | `webview.currentUrl` | - | - |
+| **Current URL** | `current_url` | `webview.currentUrl` (the configured URL) | - | - |
+| **Active URL** *(next release)* | `active_url` | `webview.activeUrl` (the page on screen, also after client-side navigations such as Home Assistant switching dashboards; published when it changes) | - | - |
 | **Display Mode** *(next release, not in 2.1.0)* | `display_mode` | `displayMode` (`webview`, `external_app` or `media_player`) | - | - |
 | **Volume** | `volume` | `audio.volume` | - | % |
 | **Manufacturer** | `device_manufacturer` | `device.manufacturer` | - | - |
@@ -413,8 +415,8 @@ They share the same topic, so both show the same picture.
 > These are still images, not a video stream. A capture takes ~1-2 s for the camera
 > (sensor warm-up), so intervals below 5 s are rejected and repeated requests within 2 s are ignored.
 
-**Total: 51 entities** auto-discovered in Home Assistant (18 sensors, 6 binary sensors,
-2 numbers, 4 switches, 15 buttons, 6 texts; 49 in 2.1.0, which has no Display Mode and no Last Input sensor),
+**Total: 52 entities** auto-discovered in Home Assistant (19 sensors, 6 binary sensors,
+2 numbers, 4 switches, 15 buttons, 6 texts; 49 in 2.1.0, which has no Display Mode, Last Input and Active URL sensors),
 plus up to 13 image entities when screenshot and camera publishing are enabled: 5 for the
 screenshot (image, camera, capture button, auto-publish switch, interval number), 3 per camera
 present (image, camera, capture button) and the shared camera auto-publish switch and interval

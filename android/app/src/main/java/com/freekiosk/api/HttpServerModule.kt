@@ -95,6 +95,7 @@ class HttpServerModule(private val reactContext: ReactApplicationContext) :
     
     // Status data from JS side (updated via updateStatus method)
     private var jsCurrentUrl: String = ""
+    private var jsActiveUrl: String = ""
     private var jsCanGoBack: Boolean = false
     private var jsLoading: Boolean = false
     private var jsBrightness: Int = 50
@@ -457,6 +458,7 @@ class HttpServerModule(private val reactContext: ReactApplicationContext) :
         // WebView - use values from JS
         val webviewStatus = JSONObject().apply {
             put("currentUrl", jsCurrentUrl)
+            put("activeUrl", jsActiveUrl.ifEmpty { jsCurrentUrl })
             put("canGoBack", jsCanGoBack)
             put("loading", jsLoading)
         }
@@ -1235,6 +1237,7 @@ class HttpServerModule(private val reactContext: ReactApplicationContext) :
         try {
             val status = JSONObject(statusJson)
             if (status.has("currentUrl")) jsCurrentUrl = status.getString("currentUrl")
+            if (status.has("activeUrl")) jsActiveUrl = status.getString("activeUrl")
             if (status.has("canGoBack")) jsCanGoBack = status.getBoolean("canGoBack")
             if (status.has("loading")) jsLoading = status.getBoolean("loading")
             if (status.has("brightness")) jsBrightness = status.getInt("brightness")

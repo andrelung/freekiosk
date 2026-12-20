@@ -147,6 +147,7 @@ class MqttDiscovery(
             SensorDef("memory_used", "Memory Used", "{{ value_json.memory.usedPercent }}", null, "%", "mdi:memory"),
             SensorDef("storage_free", "Storage Free", "{{ value_json.storage.availableMB }}", null, "MB", "mdi:harddisk"),
             SensorDef("current_url", "Current URL", "{{ value_json.webview.currentUrl }}", null, null, "mdi:web"),
+            SensorDef("active_url", "Active URL", "{{ value_json.webview.activeUrl[:255] }}", null, null, "mdi:web-check"),
             SensorDef("display_mode", "Display Mode", "{{ value_json.displayMode }}", null, null, "mdi:monitor-dashboard"),
             SensorDef("volume", "Volume", "{{ value_json.audio.volume }}", null, "%", "mdi:volume-high"),
             SensorDef("device_manufacturer", "Manufacturer", "{{ value_json.device.manufacturer }}", null, null, "mdi:domain"),

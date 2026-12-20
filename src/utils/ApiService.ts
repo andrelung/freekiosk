@@ -69,6 +69,8 @@ export type MqttImageStream = 'screenshot' | 'camera';
 
 export interface AppStatus {
   currentUrl: string;
+  /** The page on screen (follows client-side navigations); currentUrl is the configured URL. */
+  activeUrl?: string;
   canGoBack: boolean;
   loading: boolean;
   brightness: number;
