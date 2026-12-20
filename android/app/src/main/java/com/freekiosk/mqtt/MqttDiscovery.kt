@@ -142,7 +142,8 @@ class MqttDiscovery(
             SensorDef("device_model", "Model", "{{ value_json.device.model }}", null, null, "mdi:cellphone"),
             SensorDef("android_version", "Android Version", "{{ value_json.device.androidVersion }}", null, null, "mdi:android"),
             SensorDef("processor", "Processor", "{{ value_json.device.processor }}", null, null, "mdi:chip"),
-            SensorDef("uptime", "Uptime", "{{ value_json.device.uptime }}", "duration", "s", "mdi:timer-outline")
+            SensorDef("uptime", "Uptime", "{{ value_json.device.uptime }}", "duration", "s", "mdi:timer-outline"),
+            SensorDef("seconds_since_last_input", "Seconds Since Last Input", "{{ value_json.device.secondsSinceLastInput }}", "duration", "s", "mdi:gesture-tap")
         )
 
         return sensors.map { sensor ->

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 👆 **Seconds Since Last Input, over MQTT and REST.** `device.secondsSinceLastInput` in the status, and a Home Assistant sensor **Seconds Since Last Input** (`seconds_since_last_input`, duration in s), count the whole seconds since somebody last touched the screen or pressed a key in FreeKiosk. A page scrolling or navigating by itself does not reset it. The first input after 5 idle seconds publishes the status at once, so the sensor drops to 0 without waiting for the periodic publish; in between it counts up with each status publish. An automation can dim the screen, go back to a start page without reloading it, or tell that someone is using the tablet.
+
 ***
 
 ## [2.2.1-beta.1] - 2026-12-16

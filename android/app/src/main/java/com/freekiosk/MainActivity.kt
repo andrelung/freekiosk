@@ -1336,6 +1336,9 @@ class MainActivity : ReactActivity() {
   private val remoteBackTimeout = 2000L
 
   override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+      noteUserInput()
+    }
     if (isTelevision && kioskScreenActive && event.keyCode == KeyEvent.KEYCODE_BACK &&
         event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
       val now = System.currentTimeMillis()
@@ -1603,6 +1606,7 @@ class MainActivity : ReactActivity() {
     // Observe (never consume) the initial press of each gesture.
     if (ev != null) {
       onEdgeTouchMaybeShowingTransientBars(ev)
+      if (ev.actionMasked == android.view.MotionEvent.ACTION_DOWN) noteUserInput()
     }
     if (ev != null && ev.actionMasked == android.view.MotionEvent.ACTION_DOWN && kioskScreenActive) {
       refreshTapSettingsConfig()
@@ -1625,6 +1629,17 @@ class MainActivity : ReactActivity() {
     return handled
   }
   // ===== END #180 native tap-to-settings fallback =====
+
+  /**
+   * "Seconds Since Last Input": records a touch or key press. The first input after a few
+   * idle seconds publishes the MQTT status at once (off the main thread), so Home Assistant
+   * sees the value drop to 0 without waiting for the periodic publish.
+   */
+  private fun noteUserInput() {
+    if (InputActivityTracker.noteInput()) {
+      Thread { com.freekiosk.mqtt.MqttModule.publishStatusNow() }.start()
+    }
+  }
 
   // ===== Dashboard tile navigation =====
   // Two-finger gestures, observed here so nothing is injected into the page and they work

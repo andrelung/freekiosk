@@ -3596,6 +3596,10 @@
             "type": "integer",
             "description": "Seconds since the device booted"
           },
+          "secondsSinceLastInput": {
+            "type": "integer",
+            "description": "Whole seconds since somebody last touched the screen or pressed a key in FreeKiosk (counted from app start until the first input). A page scrolling or navigating by itself does not reset it"
+          },
           "androidId": {
             "type": "string",
             "description": "Settings.Secure.ANDROID_ID, stable per tablet"

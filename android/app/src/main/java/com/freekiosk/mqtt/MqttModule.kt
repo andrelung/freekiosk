@@ -687,6 +687,7 @@ class MqttModule(private val reactContext: ReactApplicationContext) :
             put("deviceName", Build.DEVICE)
             put("product", Build.PRODUCT)
             put("uptime", android.os.SystemClock.elapsedRealtime() / 1000) // seconds
+            put("secondsSinceLastInput", com.freekiosk.InputActivityTracker.secondsSinceLastInput())
         }
         status.put("device", deviceStatus)
 
