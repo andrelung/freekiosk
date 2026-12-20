@@ -83,8 +83,19 @@ class MqttDiscovery(
     private fun baseConfig(objectId: String, name: String, localIp: String): JSONObject {
         return commonConfig(objectId, name, localIp).apply {
             put("state_topic", stateTopic)
+            if (objectId in DIAGNOSTIC_OBJECT_IDS) put("entity_category", "diagnostic")
         }
     }
+
+    /**
+     * Sensors that describe the tablet rather than what it shows: Home Assistant lists them
+     * under "Diagnostic" on the device page and leaves them out of auto-generated dashboards.
+     */
+    private val DIAGNOSTIC_OBJECT_IDS = setOf(
+        "wifi_ssid", "wifi_signal", "ip_address", "app_version", "memory_used", "storage_free",
+        "device_manufacturer", "device_model", "android_version", "processor", "uptime",
+        "kiosk_mode", "device_owner"
+    )
 
     fun getDiscoveryConfigs(localIp: String): List<Pair<String, JSONObject>> {
         val configs = mutableListOf<Pair<String, JSONObject>>()

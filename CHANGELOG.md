@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - 👆 **Last Input, over MQTT and REST.** `device.lastInput` in the status, and a Home Assistant timestamp sensor **Last Input** (`last_input`), give the time somebody last touched the screen or pressed a key in FreeKiosk (ISO 8601, UTC; the time FreeKiosk started until the first input). A page scrolling or navigating by itself does not change it. The first input after 5 idle seconds publishes the status at once, and a second publish follows 3 seconds after the last input of a burst, so Home Assistant has the real last input without waiting for the periodic publish. An automation can use it in a time trigger with an offset, for example to dim the screen or go back to a start page without reloading it 5 minutes after the last touch.
 
+### Changed
+
+- 🩺 **Tablet details under Diagnostic in Home Assistant.** WiFi SSID, WiFi Signal, IP Address, App Version, Memory Used, Storage Free, Manufacturer, Model, Android Version, Processor, Uptime, Kiosk Mode and Device Owner are published with `entity_category: diagnostic`, so the device page lists them under Diagnostic and auto-generated dashboards leave them out. Entity IDs and values do not change.
+
 ***
 
 ## [2.2.1-beta.1] - 2026-12-16
