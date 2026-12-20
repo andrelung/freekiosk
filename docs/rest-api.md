@@ -318,7 +318,7 @@ Device information.
     "deviceName": "gta3xl",
     "product": "gta3xlwifixx",
     "uptime": 86400,
-    "secondsSinceLastInput": 42,
+    "lastInput": "2026-12-20T16:13:40Z",
     "androidId": "a1b2c3d4e5f60718"
   }
 }
@@ -340,7 +340,7 @@ Device information.
 | **androidVersion** | string | Android release, for example `11` |
 | **apiLevel** | number | Android API level, for example `30` |
 | **uptime** | number | Seconds since the device booted |
-| **secondsSinceLastInput** | number | Whole seconds since somebody last touched the screen or pressed a key in FreeKiosk (counted from app start until the first input). A page scrolling or navigating by itself does not reset it |
+| **lastInput** | string | Time of the last touch or key press in FreeKiosk, ISO 8601 in UTC (for example `2026-12-20T16:13:40Z`); the time FreeKiosk started until the first input. A page scrolling or navigating by itself does not change it |
 | **androidId** | string | `Settings.Secure.ANDROID_ID`: a stable identifier per tablet, to match it with its entry in FreeKiosk Cloud (the cloud receives it as `android_id`). On Android 8+ it is scoped to FreeKiosk's signing key and the user: it survives reboots and updates and changes after a factory reset. Left out when Android does not give it |
 
 

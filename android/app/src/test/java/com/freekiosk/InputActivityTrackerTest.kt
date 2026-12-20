@@ -8,33 +8,31 @@ import org.junit.Test
 class InputActivityTrackerTest {
 
     @Test
-    fun countsWholeSecondsSinceLastInput() {
-        InputActivityTracker.resetForTest(10_000)
-        assertEquals(0, InputActivityTracker.secondsSinceLastInput(10_999))
-        assertEquals(1, InputActivityTracker.secondsSinceLastInput(11_000))
-        assertEquals(290, InputActivityTracker.secondsSinceLastInput(300_000))
+    fun formatsUtcIso8601() {
+        assertEquals("1970-01-01T00:00:00Z", InputActivityTracker.formatIso(0))
+        assertEquals("2026-12-20T16:13:40Z", InputActivityTracker.formatIso(1_797_783_220_000))
     }
 
     @Test
-    fun inputResetsTheCounter() {
-        InputActivityTracker.resetForTest(0)
-        InputActivityTracker.noteInput(60_000)
-        assertEquals(0, InputActivityTracker.secondsSinceLastInput(60_500))
-        assertEquals(4, InputActivityTracker.secondsSinceLastInput(64_000))
+    fun inputSetsTheTimestamp() {
+        InputActivityTracker.resetForTest(elapsed = 0, wallMs = 0)
+        InputActivityTracker.noteInput(elapsed = 60_000, wallMs = 1_797_783_220_000)
+        assertEquals("2026-12-20T16:13:40Z", InputActivityTracker.lastInputIso())
+        assertEquals(500, InputActivityTracker.millisSinceLastInput(60_500))
     }
 
     @Test
-    fun asksForPublishOnlyAfterIdle() {
-        InputActivityTracker.resetForTest(0)
-        assertTrue(InputActivityTracker.noteInput(5_000))
-        assertFalse(InputActivityTracker.noteInput(6_000))
-        assertFalse(InputActivityTracker.noteInput(10_999))
-        assertTrue(InputActivityTracker.noteInput(16_000))
+    fun asksForImmediatePublishOnlyAfterIdle() {
+        InputActivityTracker.resetForTest(elapsed = 0)
+        assertTrue(InputActivityTracker.noteInput(elapsed = 5_000, wallMs = 5_000))
+        assertFalse(InputActivityTracker.noteInput(elapsed = 6_000, wallMs = 6_000))
+        assertFalse(InputActivityTracker.noteInput(elapsed = 10_999, wallMs = 10_999))
+        assertTrue(InputActivityTracker.noteInput(elapsed = 16_000, wallMs = 16_000))
     }
 
     @Test
-    fun neverNegative() {
-        InputActivityTracker.resetForTest(50_000)
-        assertEquals(0, InputActivityTracker.secondsSinceLastInput(40_000))
+    fun millisNeverNegative() {
+        InputActivityTracker.resetForTest(elapsed = 50_000)
+        assertEquals(0, InputActivityTracker.millisSinceLastInput(40_000))
     }
 }

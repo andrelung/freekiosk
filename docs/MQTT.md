@@ -167,7 +167,7 @@ A JSON object published periodically (default: every 30 seconds) containing all 
     "androidVersion": "14",
     "processor": "ums9230",
     "uptime": 86400,
-    "secondsSinceLastInput": 42
+    "lastInput": "2026-12-20T16:13:40Z"
   },
   "sensors": {
     "light": 150.5
@@ -271,7 +271,7 @@ topic.
 | **Android Version** | `android_version` | `device.androidVersion` | - | - |
 | **Processor** | `processor` | `device.processor` | - | - |
 | **Uptime** | `uptime` | `device.uptime` | duration | s |
-| **Seconds Since Last Input** *(next release)* | `seconds_since_last_input` | `device.secondsSinceLastInput` (whole seconds since the last touch or key press in FreeKiosk; the first input after 5 idle seconds publishes the status at once) | duration | s |
+| **Last Input** *(next release)* | `last_input` | `device.lastInput` (ISO 8601 UTC time of the last touch or key press in FreeKiosk; published at once on the first input after 5 idle seconds and 3 s after the last input of a burst) | timestamp | - |
 
 
 
@@ -409,7 +409,7 @@ They share the same topic, so both show the same picture.
 > (sensor warm-up), so intervals below 5 s are rejected and repeated requests within 2 s are ignored.
 
 **Total: 51 entities** auto-discovered in Home Assistant (18 sensors, 6 binary sensors,
-2 numbers, 4 switches, 15 buttons, 6 texts; 49 in 2.1.0, which has no Display Mode and no Seconds Since Last Input sensor),
+2 numbers, 4 switches, 15 buttons, 6 texts; 49 in 2.1.0, which has no Display Mode and no Last Input sensor),
 plus up to 13 image entities when screenshot and camera publishing are enabled: 5 for the
 screenshot (image, camera, capture button, auto-publish switch, interval number), 3 per camera
 present (image, camera, capture button) and the shared camera auto-publish switch and interval
