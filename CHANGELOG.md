@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- 🩺 **Tablet details under Diagnostic in Home Assistant.** WiFi SSID, WiFi Signal, IP Address, App Version, Memory Used, Storage Free, Manufacturer, Model, Android Version, Processor, Uptime, Kiosk Mode and Device Owner are published with `entity_category: diagnostic`, so the device page lists them under Diagnostic and auto-generated dashboards leave them out. Entity IDs and values do not change.
+- 🩺 **Tablet details under Diagnostic in Home Assistant.** WiFi SSID, WiFi Signal, IP Address, App Version, Memory Used, Storage Free, Manufacturer, Model, Android Version, Processor, Uptime, Display Mode, Kiosk Mode and Device Owner are published with `entity_category: diagnostic`, so the device page lists them under Diagnostic and auto-generated dashboards leave them out. Entity IDs and values do not change. Home Assistant moves existing entities the next time it adds them (after a restart or a reload of the MQTT integration).
 
 ***
 
