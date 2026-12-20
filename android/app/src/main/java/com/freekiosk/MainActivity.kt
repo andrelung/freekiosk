@@ -1631,14 +1631,20 @@ class MainActivity : ReactActivity() {
   // ===== END #180 native tap-to-settings fallback =====
 
   /**
-   * "Seconds Since Last Input": records a touch or key press. The first input after a few
-   * idle seconds publishes the MQTT status at once (off the main thread), so Home Assistant
-   * sees the value drop to 0 without waiting for the periodic publish.
+   * "Last Input": records a touch or key press. The first input after a few idle seconds
+   * publishes the MQTT status at once; a second publish follows a few seconds after the last
+   * input of a burst, so Home Assistant gets the real last input. Off the main thread.
    */
+  private val trailingInputPublish = Runnable {
+    Thread { com.freekiosk.mqtt.MqttModule.publishStatusNow() }.start()
+  }
+
   private fun noteUserInput() {
     if (InputActivityTracker.noteInput()) {
       Thread { com.freekiosk.mqtt.MqttModule.publishStatusNow() }.start()
     }
+    window.decorView.removeCallbacks(trailingInputPublish)
+    window.decorView.postDelayed(trailingInputPublish, InputActivityTracker.TRAILING_PUBLISH_DELAY_MS)
   }
 
   // ===== Dashboard tile navigation =====

@@ -3596,9 +3596,10 @@
             "type": "integer",
             "description": "Seconds since the device booted"
           },
-          "secondsSinceLastInput": {
-            "type": "integer",
-            "description": "Whole seconds since somebody last touched the screen or pressed a key in FreeKiosk (counted from app start until the first input). A page scrolling or navigating by itself does not reset it"
+          "lastInput": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time of the last touch or key press in FreeKiosk, ISO 8601 in UTC; the time FreeKiosk started until the first input. A page scrolling or navigating by itself does not change it"
           },
           "androidId": {
             "type": "string",
