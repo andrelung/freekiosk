@@ -247,7 +247,7 @@ switches read their value from the [state](#state) topic `.../state` through the
 template shown; numbers, switches, buttons and texts send commands to their own `.../set/...`
 topic.
 
-#### Sensors (17)
+#### Sensors (18)
 
 
 
