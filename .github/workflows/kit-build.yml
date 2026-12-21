@@ -47,6 +47,17 @@ jobs:
         continue-on-error: true
         run: npx tsc --noEmit
 
+      - name: Version name with the build number
+        # Every kit build gets its own version name (shown in FreeKiosk and in Home Assistant's
+        # App Version), e.g. 2.2.1-beta.1-kit.12, so installed test builds can be told apart.
+        id: version
+        run: |
+          BASE=$(sed -n 's/^ *versionName "\(.*\)"/\1/p' android/app/build.gradle)
+          NAME="${BASE}-kit.${{ github.run_number }}"
+          sed -i "s/^\( *versionName \)\".*\"/\1\"${NAME}\"/" android/app/build.gradle
+          grep -n 'versionName' android/app/build.gradle
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
       - name: Kotlin unit tests and release APK (debug keystore)
         working-directory: android
         run: |
@@ -73,5 +84,5 @@ jobs:
           gh release create "${{ steps.apk.outputs.tag }}" \
             "${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256" \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
-            --title "Kit test build ${{ steps.apk.outputs.tag }}" \
-            --notes "Test build of branch kit/build (feature/seconds-since-last-input + this workflow). Signed with the public debug keystore: not for production. Not an official FreeKiosk release."
+            --title "Kit test build ${{ steps.apk.outputs.tag }} (${{ steps.version.outputs.name }})" \
+            --notes "Test build of branch kit/build, version ${{ steps.version.outputs.name }}. Signed with the public debug keystore: not for production. Not an official FreeKiosk release."
