@@ -282,7 +282,7 @@ topic.
 | **Screen** | `screen_on` | `screen.on` | power |
 | **Screensaver** | `screensaver_active` | `screen.screensaverActive` | - |
 | **Battery Charging** | `battery_charging` | `battery.charging` | battery_charging |
-| **Kiosk Mode** | `kiosk_mode` | `device.kioskMode` | - |
+| **Kiosk Mode** | `kiosk_mode` | `device.kioskMode` (the Lock Mode setting) | - |
 | **Device Owner** | `device_owner` | `device.isDeviceOwner` | - |
 | **Motion** | `motion_detected` | `webview.motionDetected` | motion |
 

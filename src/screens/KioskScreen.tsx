@@ -79,6 +79,8 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
   // #177 — Pause WebView audio/video when the page is hidden (screensaver / screen off / background)
   const [pauseWebMediaWhenHidden, setPauseWebMediaWhenHidden] = useState<boolean>(true);
   const [screensaverEnabled, setScreensaverEnabled] = useState(false);
+  // Lock mode setting, reported as kioskMode over REST/MQTT
+  const [kioskEnabled, setKioskEnabled] = useState(false);
   const [isScreensaverActive, setIsScreensaverActive] = useState(false);
   const [defaultBrightness, setDefaultBrightness] = useState<number>(0.5);
   // #242: what the panel is actually running at, as opposed to what we asked for.
@@ -1232,7 +1234,9 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
       currentUrl: url,
       brightness: Math.round(effectiveBrightness * 100),
       screensaverActive: isScreensaverActive,
-      kioskMode: true, // Always in kiosk mode when this screen is active
+      // The lock mode setting. It was always true here, so Kiosk Mode stayed on in Home
+      // Assistant after lock mode was turned off.
+      kioskMode: kioskEnabled,
       canGoBack: false,
       loading: false,
       rotationEnabled: urlRotationEnabled,
@@ -1247,7 +1251,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
       // Used by the stream-based motion detection, which takes over while a stream runs
       motionSensitivity: motionSensitivity,
     });
-  }, [url, effectiveBrightness, isScreensaverActive, urlRotationEnabled, urlRotationList, urlRotationInterval, currentUrlIndex, autoBrightnessEnabled, autoBrightnessMin, autoBrightnessMax, motionAlwaysOn, motionSensitivity]);
+  }, [url, effectiveBrightness, isScreensaverActive, kioskEnabled, urlRotationEnabled, urlRotationList, urlRotationInterval, currentUrlIndex, autoBrightnessEnabled, autoBrightnessMin, autoBrightnessMax, motionAlwaysOn, motionSensitivity]);
 
   // #242: read back the brightness actually in effect, rather than reporting the target.
   // getBrightnessLevel() now answers with the window override when one is set and the
@@ -2112,6 +2116,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
       // native AudioRecordingCallback registration doesn't survive an app restart. No-op when off.
       try { NativeModules.AudioControlModule?.setIntercomMode(bool(K.INTERCOM_MODE, false)); } catch {}
       setScreensaverEnabled(savedScreensaverEnabled);
+      setKioskEnabled(savedKioskEnabled);
       
       // Broadcast that settings are loaded (for ADB config waiting)
       try {

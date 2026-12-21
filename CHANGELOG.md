@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- 🔓 **Kiosk Mode follows the Lock Mode setting.** `device.kioskMode` (REST, MQTT and the Home Assistant sensor **Kiosk Mode**) was always `true` while the kiosk screen was open, so it stayed on after Lock Mode was turned off. It now reports the setting, and changes when somebody turns Lock Mode on or off.
+
 ***
 
 ## [2.2.1-beta.1] - 2026-12-16
