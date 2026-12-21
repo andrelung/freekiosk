@@ -2179,8 +2179,11 @@ const styles = StyleSheet.create({
     flex: 1, 
     backgroundColor: '#000' 
   },
+  // Black, like the container: Android draws a WebView without a background white, and that
+  // white showed for a moment when the screen came back on before the page was drawn again.
   webview: { 
-    flex: 1 
+    flex: 1,
+    backgroundColor: '#000'
   },
   loadingContainer: {
     position: 'absolute',

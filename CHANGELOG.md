@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- ⬛ **No white flash when the screen comes back on.** The WebView had no background of its own, so Android drew it white, and that white showed for a moment after the screen turned on, before the page was drawn again. It is black now, like the screen around it.
+
 ***
 
 ## [2.2.1-beta.1] - 2026-12-16
