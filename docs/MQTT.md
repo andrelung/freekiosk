@@ -254,13 +254,14 @@ Address, App Version, Memory Used, Storage Free, Manufacturer, Model, Android Ve
 Processor, Uptime, Display Mode, Kiosk Mode and Device Owner) are published with `entity_category:
 diagnostic`: Home Assistant lists them under **Diagnostic** on the device page *(next release)*.
 
-#### Sensors (19)
+#### Sensors (20)
 
 
 
 | Entity | Object ID | Value Template | Device Class | Unit |
 |---|---|---|---|---|
 | **Battery Level** | `battery_level` | `battery.level` | battery | % |
+| **Power Source** *(next release)* | `power_source` | `battery.plugged`: `ac`, `usb`, `wireless` or `none`. Unlike Battery Charging, it stays on the charger type when a charge limit stops charging | - | - |
 | **Brightness** | `brightness` | `screen.brightness` | - | % |
 | **WiFi SSID** | `wifi_ssid` | `wifi.ssid` | - | - |
 | **WiFi Signal** | `wifi_signal` | `wifi.signalLevel` | - | % |
@@ -415,8 +416,8 @@ They share the same topic, so both show the same picture.
 > These are still images, not a video stream. A capture takes ~1-2 s for the camera
 > (sensor warm-up), so intervals below 5 s are rejected and repeated requests within 2 s are ignored.
 
-**Total: 52 entities** auto-discovered in Home Assistant (19 sensors, 6 binary sensors,
-2 numbers, 4 switches, 15 buttons, 6 texts; 49 in 2.1.0, which has no Display Mode, Last Input and Active URL sensors),
+**Total: 53 entities** auto-discovered in Home Assistant (20 sensors, 6 binary sensors,
+2 numbers, 4 switches, 15 buttons, 6 texts; 49 in 2.1.0, which has no Display Mode, Last Input, Active URL and Power Source sensors),
 plus up to 13 image entities when screenshot and camera publishing are enabled: 5 for the
 screenshot (image, camera, capture button, auto-publish switch, interval number), 3 per camera
 present (image, camera, capture button) and the shared camera auto-publish switch and interval

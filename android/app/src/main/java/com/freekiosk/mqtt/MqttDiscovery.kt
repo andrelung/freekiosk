@@ -138,6 +138,7 @@ class MqttDiscovery(
 
         val sensors = listOf(
             SensorDef("battery_level", "Battery Level", "{{ value_json.battery.level }}", "battery", "%", "mdi:battery"),
+            SensorDef("power_source", "Power Source", "{{ value_json.battery.plugged }}", null, null, "mdi:power-plug"),
             SensorDef("brightness", "Brightness", "{{ value_json.screen.brightness }}", null, "%", "mdi:brightness-6"),
             SensorDef("wifi_ssid", "WiFi SSID", "{{ value_json.wifi.ssid }}", null, null, "mdi:wifi"),
             SensorDef("wifi_signal", "WiFi Signal", "{{ value_json.wifi.signalLevel }}", null, "%", "mdi:wifi-strength-3"),
