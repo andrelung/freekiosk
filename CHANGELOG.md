@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 🔌 **Power Source sensor in Home Assistant.** `power_source` publishes `battery.plugged` (`ac`, `usb`, `wireless` or `none`), which the status already carried. Battery Charging turns off when a charge limit (for example 80 %) stops charging on a tablet that stays plugged in; Power Source still shows the charger, so automations can tell whether the tablet is on power.
+
 ***
 
 ## [2.2.1-beta.1] - 2026-12-16
